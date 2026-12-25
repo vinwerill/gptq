@@ -116,3 +116,82 @@ If you found this work useful, please consider citing:
   journal={arXiv preprint arXiv:2210.17323}
 }
 ```
+
+## Local GPTQ Optimization Experiments
+
+The following experiments were run locally on an NVIDIA RTX 4050 Laptop GPU
+(6 GB VRAM) under WSL Ubuntu, using Python 3.10, PyTorch 2.5.1+cu124,
+Transformers 4.35.2, and Triton 3.1.0.
+
+Unless stated otherwise, experiments used `facebook/opt-125m`, 4-bit asymmetric
+per-channel quantization, block size 128, group size 128, seed 0, and four
+handwritten English calibration sequences of 128 tokens each. TF32 was disabled.
+These are functional and performance experiments, not standard accuracy benchmarks.
+Weights remain dequantized FP16 values; no packed INT4 inference was implemented.
+
+### Experiments and Code Changes
+
+| Experiment | Implementation changes | Main observation |
+|---|---|---|
+| Initial OPT-125M smoke test | Added [`experiments/small_opt.py`](experiments/small_opt.py), reusing `opt.opt_sequential()` with a short sequence length and small calibration set; evaluated loss and generation before/after quantization. | Quantized 72 linear modules successfully; evaluation loss changed from 0.7632 to 0.8062. |
+| Stage profiling and block-size/GEMM comparison | Added [`experiments/matmul_experiment.py`](experiments/matmul_experiment.py) and [`experiments/warm_profile.py`](experiments/warm_profile.py). Instrumented an experimental GPTQ class and compared block sizes 64/128/256 and in-place `addmm_` for the block-external update. | Original block size 128 averaged 36.14 s; neither other block sizes nor `addmm_` improved total time. A warmed single-projection profile identified the column loop as the main measured stage. |
+| Rank-1 update fusion, tiling, and coalescing | Added [`experiments/rank1_kernels.py`](experiments/rank1_kernels.py) and [`experiments/rank1_experiment.py`](experiments/rank1_experiment.py). Replaced `W1[:, i:] -= err[:, None] @ h[None, :]` with a Triton kernel that directly computes and stores `W - err * h`; compared strided/coalesced indexing and tiles 256/1024 with 4 warps. | Some microbenchmarks improved substantially, but the initial approximately 5% full-model gain was not stable in later tests. |
+| Rank-1 tile/warp sweep and revised profiling | Added [`experiments/tile_sweep.py`](experiments/tile_sweep.py); exposed `num_warps` in the rank-1 wrapper. Swept tiles 128/256/512/1024/2048 and compatible warp counts across 12 shapes. Compared eager CUDA-event timing with 100-update CUDA Graph timing, using five randomized rounds. | Full-model means: PyTorch 37.23 s, fixed 1024/4 38.14 s, shape-selected settings 37.69 s. No overall speedup demonstrated. |
+| Per-column kernel fusion | Added [`experiments/column_fusion.py`](experiments/column_fusion.py) and [`experiments/fusion_experiment.py`](experiments/fusion_experiment.py). Fused quantization, dequantization, normalized error, diagnostic loss, block-internal weight update, and result stores into one kernel per column. Each program owns 8 output rows. Explicit Hessian strides handle column-major Cholesky output. | PyTorch averaged 39.37 s, rank-1-only fusion 39.31 s, and per-column fusion 5.64 s: approximately 6.98x faster quantization. Tested Transformer weight tensors matched exactly. |
+| Tiling and memory layout after per-column fusion | Added [`experiments/fused_tiled_kernel.py`](experiments/fused_tiled_kernel.py) and [`experiments/fused_tile_sweep.py`](experiments/fused_tile_sweep.py). Swept 1/2/4/8/16/32 rows per program, warp counts, and row-major/column-major working-weight layouts: 72 configurations. Added a program-wide barrier after an intermediate-error correctness test exposed a synchronization hazard. | With the barrier enabled for all compared variants, fixed row-major 8/4 averaged 6.20 s, tuned row-major 8.08 s, and tuned column-major 6.83 s. Some Graph timings improved, but full-model performance did not. |
+
+### How Experimental Variants Are Applied
+
+The original `gptq.py` and `opt.py` have not been modified. Experiment scripts
+read the original GPTQ class, replace selected operations in an in-memory copy,
+and assign the experimental class to `opt.GPTQ` before invoking the existing
+sequential quantization pipeline. This keeps the original algorithm available as
+a baseline. The per-column Triton kernels are specialized for the tested 4-bit
+FP32 working-matrix path and are not general replacements for every GPTQ mode.
+
+The per-column fusion retains group scale/zero calculation, Hessian accumulation,
+Cholesky factorization, and block-external GEMM in PyTorch. Columns still execute
+sequentially with one launch per column. Diagnostic loss is retained and does not
+participate in weight compensation; the normalized error does.
+
+Correctness checks compare intermediate tensors and final quantized Transformer
+weight tensors. Successful final fusion experiments produced identical tested
+weights and evaluation loss (0.80615234375). This does not guarantee equivalence
+for untested models, quantization modes, or hardware.
+
+### Timing Interpretation and Reports
+
+Full-model times measure `opt_sequential()`, including calibration forwards and
+layer transfers, but excluding model loading and before/after evaluation. Each
+full-model comparison uses warmup runs followed by two measured runs per variant.
+GPU clocks, thermals, and Windows/WSL scheduling were not controlled. Results from
+separate experiment rounds should not be treated as a single controlled ranking.
+In particular, the later fused tiling baseline includes an added barrier and is
+not identical to the earlier barrier-free fusion kernel.
+
+The strongest observed improvement came from fusing more of the per-column work,
+not from tile tuning alone. Benefits can include fewer launches, intermediate
+memory accesses, and tensor-dependent host/device synchronization; their individual
+contributions have not been isolated. These are quantization-speed results, not
+inference-speed results.
+
+Detailed settings, raw timing files, limitations, and reproduction commands:
+
+- [Block-size/GEMM and stage profiling report](experiments/MATMUL_REPORT.md)
+- [Initial rank-1 tiling/coalescing report](experiments/RANK1_REPORT.md)
+- [Rank-1 tile/warp sweep report](experiments/TILE_REPORT.md)
+- [Per-column fusion report](experiments/FUSION_REPORT.md)
+- [Post-fusion tiling/layout report](experiments/FUSED_TILE_REPORT.md)
+
+For example, run the per-column fusion comparison from WSL:
+
+```bash
+cd /mnt/c/gptq
+PYTHONPATH=.:experiments HF_HOME=/mnt/c/gptq/.hf-cache HF_HUB_OFFLINE=1 \
+TRITON_CACHE_DIR=/mnt/c/gptq/.triton-cache \
+.env-gptq/bin/python -u experiments/fusion_experiment.py
+```
+
+This command assumes the local environment and model cache have already been
+created. Experiment scripts save logs/results under `experiments/`; see each
+report for its output filenames.
