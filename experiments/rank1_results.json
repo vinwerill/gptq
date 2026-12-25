@@ -1,0 +1,502 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.5.1+cu124",
+  "triton": "3.1.0",
+  "micro": [
+    {
+      "rows": 768,
+      "start": 0,
+      "variant": "torch",
+      "max_abs_error": 0.0,
+      "us": 37.29408025741577,
+      "batches_us": [
+        29.718079566955566,
+        32.510080337524414,
+        38.67647886276245,
+        37.29408025741577,
+        67.31776237487793
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 0,
+      "variant": "strided256",
+      "max_abs_error": 0.0,
+      "us": 20.981760025024414,
+      "batches_us": [
+        21.667840480804443,
+        20.27519941329956,
+        20.71552038192749,
+        20.981760025024414,
+        21.03231906890869
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 0,
+      "variant": "coalesced256",
+      "max_abs_error": 0.0,
+      "us": 52.64383792877197,
+      "batches_us": [
+        52.64383792877197,
+        50.93376159667969,
+        54.16959762573242,
+        57.10847854614258,
+        52.35775947570801
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 0,
+      "variant": "coalesced1024",
+      "max_abs_error": 0.0,
+      "us": 15.984640121459961,
+      "batches_us": [
+        16.49791955947876,
+        15.543999671936035,
+        17.2544002532959,
+        15.648319721221924,
+        15.984640121459961
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 64,
+      "variant": "torch",
+      "max_abs_error": 0.0,
+      "us": 28.958721160888672,
+      "batches_us": [
+        29.817280769348145,
+        34.68287944793701,
+        28.671998977661133,
+        28.958721160888672,
+        28.41536045074463
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 64,
+      "variant": "strided256",
+      "max_abs_error": 0.0,
+      "us": 16.168960332870483,
+      "batches_us": [
+        17.008639574050903,
+        16.947200298309326,
+        16.013120412826538,
+        15.940799713134766,
+        16.168960332870483
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 64,
+      "variant": "coalesced256",
+      "max_abs_error": 0.0,
+      "us": 15.67520022392273,
+      "batches_us": [
+        17.84832000732422,
+        17.356799840927124,
+        15.616639852523804,
+        15.50112009048462,
+        15.67520022392273
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 64,
+      "variant": "coalesced1024",
+      "max_abs_error": 0.0,
+      "us": 17.346559762954712,
+      "batches_us": [
+        17.786879539489746,
+        17.346559762954712,
+        18.10431957244873,
+        16.834559440612793,
+        15.615999698638916
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 127,
+      "variant": "torch",
+      "max_abs_error": 0.0,
+      "us": 30.402560234069824,
+      "batches_us": [
+        29.798400402069092,
+        30.402560234069824,
+        30.43328046798706,
+        28.743679523468018,
+        30.904319286346436
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 127,
+      "variant": "strided256",
+      "max_abs_error": 0.0,
+      "us": 16.414719820022583,
+      "batches_us": [
+        16.95744037628174,
+        15.779839754104614,
+        18.66752028465271,
+        16.414719820022583,
+        15.72864055633545
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 127,
+      "variant": "coalesced256",
+      "max_abs_error": 0.0,
+      "us": 15.841280221939087,
+      "batches_us": [
+        15.523840188980103,
+        15.841280221939087,
+        15.779839754104614,
+        20.838398933410645,
+        15.861760377883911
+      ]
+    },
+    {
+      "rows": 768,
+      "start": 127,
+      "variant": "coalesced1024",
+      "max_abs_error": 0.0,
+      "us": 18.350080251693726,
+      "batches_us": [
+        16.773120164871216,
+        18.350080251693726,
+        18.810880184173584,
+        18.309119939804077,
+        19.85535979270935
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 0,
+      "variant": "torch",
+      "max_abs_error": 0.0,
+      "us": 73.83039951324463,
+      "batches_us": [
+        75.88863849639893,
+        70.30784130096436,
+        73.83039951324463,
+        71.23968124389648,
+        74.27072048187256
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 0,
+      "variant": "strided256",
+      "max_abs_error": 0.0,
+      "us": 350.1772689819336,
+      "batches_us": [
+        335.5955123901367,
+        350.1772689819336,
+        349.38880920410156,
+        350.46398162841797,
+        350.6073760986328
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 0,
+      "variant": "coalesced256",
+      "max_abs_error": 0.0,
+      "us": 27.781119346618652,
+      "batches_us": [
+        68.03520202636719,
+        27.781119346618652,
+        22.968320846557617,
+        23.706560134887695,
+        28.95103931427002
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 0,
+      "variant": "coalesced1024",
+      "max_abs_error": 0.0,
+      "us": 16.363519430160522,
+      "batches_us": [
+        34.06847953796387,
+        15.882240533828735,
+        16.363519430160522,
+        15.573439598083496,
+        22.966079711914062
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 64,
+      "variant": "torch",
+      "max_abs_error": 0.0,
+      "us": 31.794240474700928,
+      "batches_us": [
+        31.794240474700928,
+        29.94175910949707,
+        40.33535957336426,
+        30.24928092956543,
+        37.37600088119507
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 64,
+      "variant": "strided256",
+      "max_abs_error": 0.0,
+      "us": 31.415679454803467,
+      "batches_us": [
+        31.06816053390503,
+        37.160959243774414,
+        31.415679454803467,
+        38.91200065612793,
+        30.607359409332275
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 64,
+      "variant": "coalesced256",
+      "max_abs_error": 0.0,
+      "us": 16.240960359573364,
+      "batches_us": [
+        17.008639574050903,
+        16.240960359573364,
+        16.291840076446533,
+        15.80064058303833,
+        15.677119493484497
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 64,
+      "variant": "coalesced1024",
+      "max_abs_error": 0.0,
+      "us": 16.8339204788208,
+      "batches_us": [
+        16.16927981376648,
+        16.895999908447266,
+        17.241920232772827,
+        15.677440166473389,
+        16.8339204788208
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 127,
+      "variant": "torch",
+      "max_abs_error": 0.0,
+      "us": 28.876800537109375,
+      "batches_us": [
+        29.141759872436523,
+        28.85632038116455,
+        28.876800537109375,
+        28.949759006500244,
+        28.17984104156494
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 127,
+      "variant": "strided256",
+      "max_abs_error": 0.0,
+      "us": 16.363519430160522,
+      "batches_us": [
+        16.363519430160522,
+        22.20031976699829,
+        15.677440166473389,
+        16.75264000892639,
+        15.964159965515137
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 127,
+      "variant": "coalesced256",
+      "max_abs_error": 0.0,
+      "us": 16.486400365829468,
+      "batches_us": [
+        21.55519962310791,
+        15.575040578842163,
+        16.486400365829468,
+        15.75935959815979,
+        22.958080768585205
+      ]
+    },
+    {
+      "rows": 3072,
+      "start": 127,
+      "variant": "coalesced1024",
+      "max_abs_error": 0.0,
+      "us": 18.718719482421875,
+      "batches_us": [
+        15.708160400390625,
+        27.688961029052734,
+        18.718719482421875,
+        15.63647985458374,
+        19.21023964881897
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 38.66310524940491,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.80615234375,
+        "perplexity": 2.2392754554748535,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "variant": "torch",
+      "warmup": true
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 155.0511155128479,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.80615234375,
+        "perplexity": 2.2392754554748535,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "variant": "coalesced1024",
+      "warmup": true,
+      "weight_max_abs_error": 0.0,
+      "weight_different_elements": 0
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 37.416956186294556,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.80615234375,
+        "perplexity": 2.2392754554748535,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "variant": "torch",
+      "warmup": false
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 37.068116188049316,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.80615234375,
+        "perplexity": 2.2392754554748535,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "variant": "coalesced1024",
+      "warmup": false,
+      "weight_max_abs_error": 0.0,
+      "weight_different_elements": 0
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 40.00798964500427,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.80615234375,
+        "perplexity": 2.2392754554748535,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "variant": "torch",
+      "warmup": false
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 36.309691190719604,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.80615234375,
+        "perplexity": 2.2392754554748535,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "variant": "coalesced1024",
+      "warmup": false,
+      "weight_max_abs_error": 0.0,
+      "weight_different_elements": 0
+    }
+  ],
+  "selected": "coalesced1024"
+}

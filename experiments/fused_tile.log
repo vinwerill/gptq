@@ -1,0 +1,106 @@
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+CUDA extension not installed.
+COMPILED 768 row 1 1
+COMPILED 768 row 1 2
+COMPILED 768 row 1 4
+COMPILED 768 row 1 8
+COMPILED 768 row 2 1
+COMPILED 768 row 2 2
+COMPILED 768 row 2 4
+COMPILED 768 row 2 8
+COMPILED 768 row 4 1
+COMPILED 768 row 4 2
+COMPILED 768 row 4 4
+COMPILED 768 row 4 8
+COMPILED 768 row 8 4
+COMPILED 768 row 8 8
+COMPILED 768 row 16 4
+COMPILED 768 row 16 8
+COMPILED 768 row 32 4
+COMPILED 768 row 32 8
+COMPILED 768 column 1 1
+COMPILED 768 column 1 2
+COMPILED 768 column 1 4
+COMPILED 768 column 1 8
+COMPILED 768 column 2 1
+COMPILED 768 column 2 2
+COMPILED 768 column 2 4
+COMPILED 768 column 2 8
+COMPILED 768 column 4 1
+COMPILED 768 column 4 2
+COMPILED 768 column 4 4
+COMPILED 768 column 4 8
+COMPILED 768 column 8 4
+COMPILED 768 column 8 8
+COMPILED 768 column 16 4
+COMPILED 768 column 16 8
+COMPILED 768 column 32 4
+COMPILED 768 column 32 8
+SHAPE COMPLETE 768
+COMPILED 3072 row 1 1
+COMPILED 3072 row 1 2
+COMPILED 3072 row 1 4
+COMPILED 3072 row 1 8
+COMPILED 3072 row 2 1
+COMPILED 3072 row 2 2
+COMPILED 3072 row 2 4
+COMPILED 3072 row 2 8
+COMPILED 3072 row 4 1
+COMPILED 3072 row 4 2
+COMPILED 3072 row 4 4
+COMPILED 3072 row 4 8
+COMPILED 3072 row 8 4
+COMPILED 3072 row 8 8
+COMPILED 3072 row 16 4
+COMPILED 3072 row 16 8
+COMPILED 3072 row 32 4
+COMPILED 3072 row 32 8
+COMPILED 3072 column 1 1
+COMPILED 3072 column 1 2
+COMPILED 3072 column 1 4
+COMPILED 3072 column 1 8
+COMPILED 3072 column 2 1
+COMPILED 3072 column 2 2
+COMPILED 3072 column 2 4
+COMPILED 3072 column 2 8
+COMPILED 3072 column 4 1
+COMPILED 3072 column 4 2
+COMPILED 3072 column 4 4
+COMPILED 3072 column 4 8
+COMPILED 3072 column 8 4
+COMPILED 3072 column 8 8
+COMPILED 3072 column 16 4
+COMPILED 3072 column 16 8
+COMPILED 3072 column 32 4
+COMPILED 3072 column 32 8
+SHAPE COMPLETE 3072
+POLICY {'row:768': [8, 4], 'row:3072': [16, 4], 'column:768': [32, 4], 'column:3072': [32, 4]}
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/transformers/modeling_utils.py:484: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(checkpoint_file, map_location=map_location)
+RUN 0 fused8 10.646186351776123 0.80615234375 0.0
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/transformers/modeling_utils.py:484: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(checkpoint_file, map_location=map_location)
+RUN 1 tuned_row 7.13399600982666 0.80615234375 0.0
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/transformers/modeling_utils.py:484: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(checkpoint_file, map_location=map_location)
+RUN 2 tuned_column 9.545002937316895 0.80615234375 0.0
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/transformers/modeling_utils.py:484: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(checkpoint_file, map_location=map_location)
+RUN 3 fused8 6.295358896255493 0.80615234375 0.0
+RUN 4 tuned_row 9.304778575897217 0.80615234375 0.0
+RUN 5 tuned_column 6.693655967712402 0.80615234375 0.0
+RUN 6 tuned_column 6.974635601043701 0.80615234375 0.0
+RUN 7 tuned_row 6.860738754272461 0.80615234375 0.0
+RUN 8 fused8 6.097829103469849 0.80615234375 0.0
+COMPLETE

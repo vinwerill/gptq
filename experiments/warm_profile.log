@@ -1,0 +1,18 @@
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+CUDA extension not installed.
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/mnt/c/gptq/.env-gptq/lib/python3.10/site-packages/transformers/modeling_utils.py:484: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(checkpoint_file, map_location=map_location)
+time 0.96
+error 18.003887176513672
+0 {'hessian': 114.40640258789062, 'factorization': 217.27520751953125, 'column_loop': 423.02175521850586, 'outer_gemm': 0.9483840018510818}
+time 0.28
+error 18.003887176513672
+1 {'hessian': 0.15641599893569946, 'factorization': 3.1657919883728027, 'column_loop': 269.1841621398926, 'outer_gemm': 0.45072000101208687}
+time 0.30
+error 18.003887176513672
+2 {'hessian': 0.16076800227165222, 'factorization': 2.966752052307129, 'column_loop': 290.80649185180664, 'outer_gemm': 0.46592000499367714}

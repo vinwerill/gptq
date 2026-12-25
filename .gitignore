@@ -5,3 +5,7 @@ opt175b
 *.txt
 *.pt
 *egg-info*
+
+.env-gptq/
+.hf-cache/
+.triton-cache/

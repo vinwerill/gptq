@@ -1,0 +1,245 @@
+{
+  "profile_ms": {
+    "hessian": 118.59967803955078,
+    "factorization": 350.5193176269531,
+    "column_loop": 435.6976623535156,
+    "outer_gemm": 0.8465919941663742
+  },
+  "profile_scope": "one 768x768 q_proj; real activation, one calibration sample; synchronized instrumentation; column_loop includes quantization and rank-1 update",
+  "runs": [
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 38.02181839942932,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.80615234375,
+        "perplexity": 2.2392754554748535,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "blocksize": 128,
+      "addmm": false,
+      "warmup": true
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 40.00586676597595,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.8125,
+        "perplexity": 2.2535347938537598,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "blocksize": 64,
+      "addmm": false,
+      "warmup": false
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 36.19671416282654,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.80615234375,
+        "perplexity": 2.2392754554748535,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "blocksize": 128,
+      "addmm": false,
+      "warmup": false
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 37.271042585372925,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.791015625,
+        "perplexity": 2.2056353092193604,
+        "text": "The future of artificial intelligence is in artificial intelligence.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "blocksize": 256,
+      "addmm": false,
+      "warmup": false
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 37.752716064453125,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.78857421875,
+        "perplexity": 2.2002570629119873,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "blocksize": 128,
+      "addmm": true,
+      "warmup": false
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 36.93028140068054,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.78857421875,
+        "perplexity": 2.2002570629119873,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "blocksize": 128,
+      "addmm": true,
+      "warmup": false
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 37.45079469680786,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.791015625,
+        "perplexity": 2.2056353092193604,
+        "text": "The future of artificial intelligence is in artificial intelligence.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "blocksize": 256,
+      "addmm": false,
+      "warmup": false
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 36.08974885940552,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.80615234375,
+        "perplexity": 2.2392754554748535,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\nThe future of artificial intelligence is in the future of artificial intelligence.\nThe future"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "blocksize": 128,
+      "addmm": false,
+      "warmup": false
+    },
+    {
+      "model": "facebook/opt-125m",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.5.1+cu124",
+      "bits": 4,
+      "groupsize": 128,
+      "calibration_samples": 4,
+      "sequence_length": 128,
+      "data": "handwritten English smoke-test text, not a benchmark dataset",
+      "quantized_layers": 72,
+      "quantization_seconds": 38.46665382385254,
+      "before": {
+        "loss": 0.76318359375,
+        "perplexity": 2.145094394683838,
+        "text": "The future of artificial intelligence is in the hands of the people.\n\nThe future of artificial intelligence is in the hands of the people.\n\n"
+      },
+      "after": {
+        "loss": 0.8125,
+        "perplexity": 2.2535347938537598,
+        "text": "The future of artificial intelligence is in the future of artificial intelligence.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+      },
+      "storage": "fake quantization: dequantized FP16 weights, no packed INT4 kernel",
+      "blocksize": 64,
+      "addmm": false,
+      "warmup": false
+    }
+  ]
+}
